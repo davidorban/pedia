@@ -7,6 +7,8 @@ Standard library only. Three steps:
 2. Check that scores.json still equals the score tables in v2_analysis/eval_*.md.
 3. Recompute topic totals, overall means, dimension means and the win count, add
    bootstrap intervals, and compare every number with the one stated in README.md.
+4. Compare the same numbers with the other text sources that repeat them (SOURCES below):
+   the web pages, the LaTeX report, the v2_analysis summaries and the SVG charts.
 
 Any disagreement is printed with its cell name and the exit status is 1.
 
@@ -37,6 +39,69 @@ SHEET_ROW = re.compile(r"^\|\s*\**([A-Za-z ]+?)\**\s*\|\s*\**([\d.]+)/(?:5|35)\*
 README_OVERALL = re.compile(r"^\|\s*\*\*(Grokipedia|Wikipedia)\*\*\s*\|\s*([\d.]+)/35 \((\d+)%\)\s*\|[^|]*\|\s*(\d+)/7\s*\|", re.M)
 README_DIMENSION_HEADER = re.compile(r"^\|\s*Dimension\s*\|\s*(Grokipedia|Wikipedia)\s*\|\s*(Grokipedia|Wikipedia)\s*\|", re.M)
 README_TOPIC = re.compile(r"^\d+\.\s+\*\*(.+?)\*\*\s+-\s+Grokipedia ([\d.]+)/35 vs Wikipedia ([\d.]+)/35", re.M)
+
+DIMENSION = "Accuracy|Depth|Timeliness|Epistemic Framing|Citations|Readability|Balanced Perspective"
+TOPIC = "Bitcoin|Cryptocurrency|SpaceX|Robotics|Blockchain|Entrepreneurship|Elon Musk"
+NUM = r"[\d.]+"
+ALIASES = {
+    "citation breadth": "Citations",
+    "analytical depth": "Depth",
+    "depth advantage": "Depth",
+    "readability differences proved minimal": "Readability",
+}
+
+# Text sources other than README.md's own tables that repeat the numbers. Each pattern names
+# its captures: `dim` or `topic` for the row, then any of `w` and `g` (the Wikipedia and
+# Grokipedia value), `gap` (Grokipedia mean minus Wikipedia mean for a dimension) and `margin`
+# (Grokipedia total minus Wikipedia total for a topic). `js` reads the chart data arrays.
+# `claims` is the number of values the source must yield, so a pattern that stops matching is
+# reported instead of passing silently.
+SOURCES = [
+    {"file": "README.md", "claims": 13, "patterns": [
+        rf"^\|\s*\*\*(?P<dim>{DIMENSION})\*\*\s*\|[^|\n]*\|[^|\n]*\|\s*Grokipedia \(\+(?P<gap>{NUM})\)",
+        rf"\*\*(?P<topic>{TOPIC})\*\* - Grokipedia {NUM}/35 vs Wikipedia {NUM}/35 \(\+(?P<margin>\d+)\)",
+    ]},
+    {"file": "index.html", "claims": 54, "js": True, "patterns": [
+        rf"<td>(?P<dim>{DIMENSION})</td>\s*<td>(?P<g>{NUM})/5[^<]*</td>\s*<td>(?P<w>{NUM})/5[^<]*</td>\s*<td[^>]*>[^<(]*(?:\(\+(?P<gap>{NUM})\))?",
+    ]},
+    {"file": "visualizations.html", "claims": 34, "js": True, "patterns": []},
+    {"file": "report/report.tex", "claims": 46, "patterns": [
+        rf"^(?P<topic>{TOPIC}) & (?P<w>\d+)/35 \(\d+\\%\) & (?P<g>\d+)/35 \(\d+\\%\) & \+(?P<margin>\d+)",
+        rf"^(?P<dim>{DIMENSION}) & (?P<w>{NUM})/5 & (?P<g>{NUM})/5 & \+?(?P<gap>{NUM})",
+        rf"(?P<dim>timeliness|depth advantage|epistemic framing|Readability differences proved minimal) \(\+(?P<gap>{NUM}) points\)",
+    ]},
+    {"file": "v2_analysis/quality_matrix.md", "claims": 42, "patterns": [
+        rf"^\| \*\*(?P<topic>{TOPIC})\*\* \|\n\| Wikipedia \|[^\n]*\*\*(?P<w>\d+)/35\*\* \|\n\| Grokipedia \|[^\n]*\*\*(?P<g>\d+)/35\*\* \|\n\| Winner \|[^\n]*\*\*Grok \+(?P<margin>\d+)\*\*",
+        rf"^\| \*\*(?P<dim>{DIMENSION})\*\* \| (?P<w>{NUM})/5 \| (?P<g>{NUM})/5 \| \w+ \| \+?(?P<gap>{NUM}) \|",
+    ]},
+    {"file": "v2_analysis/evaluation_summary.md", "claims": 40, "patterns": [
+        rf"^\| (?P<topic>{TOPIC}) \| (?P<w>\d+)/35 \| (?P<g>\d+)/35 \| Grokipedia \| \+(?P<margin>\d+) \|",
+        rf"^### \d\. (?P<dim>{DIMENSION}) \([^\n]*\n- \*\*Wikipedia:\*\* (?P<w>{NUM})/5[^\n]*\n- \*\*Grokipedia:\*\* (?P<g>{NUM})/5[^\n]*\n- \*\*Winner:\*\* [^\n(]*(?:\(\+(?P<gap>{NUM}) points\))?",
+    ]},
+    {"file": "v2_analysis/V2_SYNTHESIS_REPORT.md", "claims": 43, "patterns": [
+        rf"^\| \*\*(?P<topic>{TOPIC})\*\* \| (?P<w>\d+)/35 \(\d+%\) \| (?P<g>\d+)/35 \(\d+%\) \| \+(?P<margin>\d+) \|",
+        rf"^### \d\. (?P<dim>{DIMENSION}) \(Grokipedia \+(?P<gap>{NUM})\)",
+        rf"^### \d\. (?P<dim>{DIMENSION}) \([^\n]*\n\n[^\n]*\n\n- \*\*Grokipedia:\*\* (?P<g>{NUM})/5[^\n]*\n- \*\*Wikipedia:\*\* (?P<w>{NUM})/5",
+        rf"\((?P<g>{NUM}) vs (?P<w>{NUM}) (?P<dim>depth|readability)\)",
+        rf"(?P<dim>epistemic framing) \((?P<g>{NUM}) vs (?P<w>{NUM})\)",
+    ]},
+    {"file": "v2_analysis/README.md", "claims": 12, "patterns": [
+        rf"\*\*(?P<dim>{DIMENSION}):\*\* Grokipedia (?P<g>{NUM})/5 vs Wikipedia (?P<w>{NUM})/5 \(\+(?P<gap>{NUM}) gap\)",
+    ]},
+    {"file": "v2_analysis/KEY_INSIGHTS.md", "claims": 3, "patterns": [
+        rf"Dimension \d: (?P<dim>Timeliness|Citation Breadth|Analytical Depth) \(\+(?P<gap>{NUM}) point",
+    ]},
+]
+for _folder in ("images", "report/images"):
+    SOURCES += [
+        {"file": f"{_folder}/dimension-comparison.svg", "claims": 15, "patterns": [
+            rf"<!-- Dimension \d: (?P<dim>{DIMENSION}) -->(?:(?!<!--).)*?>(?P<w>{NUM})</text>(?:(?!<!--).)*?>(?P<g>{NUM}) ✓</text>",
+            rf"(?P<dim>Timeliness|Citations|Depth) \(\+(?P<gap>{NUM})\)",
+        ]},
+        {"file": f"{_folder}/key-findings.svg", "claims": 2, "patterns": [
+            rf"^\s*\+(?P<gap>{NUM})\s*</text>\s*<text[^>]*>\s*(?P<dim>Timeliness|Analytical Depth)\s*</text>",
+        ]},
+    ]
 
 
 def number(text):
@@ -193,6 +258,84 @@ def compare_with_readme(results, claims):
     return mismatches
 
 
+def js_array(text, name):
+    """The items of `const <name> = [...]` in a page's script, as numbers or strings."""
+    match = re.search(rf"const {name} = \[([^\]]*)\]", text)
+    if not match:
+        return []
+    items = [item.strip() for item in match[1].split(",")]
+    if items and items[0].startswith("'"):
+        return [item.strip("'").replace("\\n", " ") for item in items]
+    return [float(item) for item in items]
+
+
+def parse_js_claims(text):
+    """Claims held in the chart data arrays of index.html and visualizations.html."""
+    claims = []
+    dimensions, topics = js_array(text, "dimensions"), js_array(text, "topics")
+    for key, name in (("w", "wikipediaScores"), ("g", "grokipediaScores")):
+        claims += [("dim", d, key, v) for d, v in zip(dimensions, js_array(text, name))]
+    for key, name in (("w", "wikipediaTopicScores"), ("g", "grokipediaTopicScores")):
+        claims += [("topic", t, key, v) for t, v in zip(topics, js_array(text, name))]
+    claims += [("dim", d, "gap", v) for d, v in zip(js_array(text, "advantageLabels"), js_array(text, "advantages"))]
+    return claims
+
+
+def parse_source_claims(source, text):
+    """Every number one source states, as (row kind, row name, column, value)."""
+    claims = parse_js_claims(text) if source.get("js") else []
+    for pattern in source["patterns"]:
+        for match in re.finditer(pattern, text, re.M | re.S):
+            groups = match.groupdict()
+            kind = "dim" if groups.get("dim") else "topic"
+            name = ALIASES.get(groups[kind].lower(), groups[kind])
+            name = name if name in DIMENSION.split("|") + TOPIC.split("|") else name.title()
+            for column in ("w", "g", "gap", "margin"):
+                if groups.get(column) is not None:
+                    claims.append((kind, name, column, float(groups[column])))
+    return claims
+
+
+def compare_source(results, source, text):
+    """Cells where one source's number differs from the recomputed one, or too few were found."""
+    file = source["file"]
+    claims = parse_source_claims(source, text)
+    mismatches = []
+    if len(claims) < source["claims"]:
+        mismatches.append({"cell": f"{file}:claims", "detail": f"expected {source['claims']} numbers in {file}, found {len(claims)}"})
+    platform = {"w": "wikipedia", "g": "grokipedia"}
+    for kind, name, column, claimed in claims:
+        if kind == "dim":
+            means = results["dimension_mean"][name]
+            if column == "gap":
+                cell, recomputed = f"dimension_gap/{name}", means["grokipedia"] - means["wikipedia"]
+            else:
+                cell, recomputed = f"dimension_mean/{name}/{platform[column]}", means[platform[column]]
+            agrees, shown = abs(claimed - recomputed) <= README_TOLERANCE, f"{recomputed:.2f}"
+        else:
+            totals = results["topic_total"][name]
+            if column == "margin":
+                cell, recomputed = f"topic_margin/{name}", totals["grokipedia"] - totals["wikipedia"]
+            else:
+                cell, recomputed = f"topic_total/{name}/{platform[column]}", totals[platform[column]]
+            agrees, shown = claimed == recomputed, f"{recomputed:g}"
+        if not agrees:
+            mismatches.append({"cell": f"{file}:{cell}", "detail": f"{file} says {claimed:g}, recomputed {shown}"})
+    return mismatches
+
+
+def compare_with_sources(results, root):
+    """compare_source over every file in SOURCES; a missing file is a mismatch."""
+    mismatches = []
+    for source in SOURCES:
+        file = Path(root) / source["file"]
+        if not file.is_file():
+            mismatches.append({"cell": f"{source['file']}:claims", "detail": f"{source['file']} is missing"})
+            continue
+        mismatches += compare_source(results, source, file.read_text(encoding="utf-8"))
+    return mismatches
+
+
 def report(scores, results, intervals, seed, resamples):
     lines = ["Recomputed from data/scores.json", "", f"{'Topic':<20}{'Wikipedia':>10}{'Grokipedia':>12}"]
     for topic, totals in results["topic_total"].items():
@@ -235,9 +378,10 @@ def main(argv=None):
 
     claims = parse_readme_claims((args.root / "README.md").read_text(encoding="utf-8"))
     mismatches = compare_with_sheets(scores, args.root) + compare_with_readme(results, claims)
+    mismatches += compare_with_sources(results, args.root)
     print()
     if not mismatches:
-        print("No mismatches: scores.json, the eval sheets and README.md agree.")
+        print(f"No mismatches: scores.json, the eval sheets, README.md and {len(SOURCES) - 1} other text sources agree.")
         return 0
     print(f"MISMATCHES ({len(mismatches)}):")
     for mismatch in mismatches:

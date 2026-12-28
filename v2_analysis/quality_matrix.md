@@ -38,10 +38,10 @@
 | Dimension | Wikipedia Avg | Grokipedia Avg | Winner | Gap |
 |-----------|---------------|----------------|--------|-----|
 | **Accuracy** | 5.0/5 | 5.0/5 | Tie | 0.0 |
-| **Depth** | 3.6/5 | 4.9/5 | Grokipedia | +1.3 |
+| **Depth** | 3.7/5 | 4.9/5 | Grokipedia | +1.1 |
 | **Timeliness** | 3.4/5 | 5.0/5 | Grokipedia | +1.6 |
-| **Epistemic Framing** | 3.4/5 | 4.6/5 | Grokipedia | +1.2 |
-| **Citations** | 3.6/5 | 5.0/5 | Grokipedia | +1.4 |
+| **Epistemic Framing** | 3.6/5 | 4.6/5 | Grokipedia | +1.0 |
+| **Citations** | 3.7/5 | 5.0/5 | Grokipedia | +1.3 |
 | **Readability** | 4.0/5 | 4.1/5 | Grokipedia | +0.1 |
 | **Balanced Perspective** | 3.3/5 | 4.4/5 | Grokipedia | +1.1 |
 | **OVERALL** | **26.7/35 (76%)** | **33.0/35 (94%)** | **Grokipedia** | **+6.3** |

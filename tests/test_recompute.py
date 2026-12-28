@@ -54,10 +54,12 @@ def consistent_readme():
     ]
     for dimension in SCORES["dimensions"]:
         means = results["dimension_mean"][dimension]
-        lines.append(f"| **{dimension}** | {means['grokipedia']:.1f}/5 | {means['wikipedia']:.1f}/5 | x |")
+        gap = means["grokipedia"] - means["wikipedia"]
+        lines.append(f"| **{dimension}** | {means['grokipedia']:.1f}/5 | {means['wikipedia']:.1f}/5 | Grokipedia (+{gap:.1f}) |")
     for number, (topic, totals) in enumerate(results["topic_total"].items(), start=1):
         lines.append(
-            f"{number}. **{topic}** - Grokipedia {totals['grokipedia']:g}/35 vs Wikipedia {totals['wikipedia']:g}/35 (+0)"
+            f"{number}. **{topic}** - Grokipedia {totals['grokipedia']:g}/35 vs Wikipedia {totals['wikipedia']:g}/35"
+            f" (+{totals['grokipedia'] - totals['wikipedia']:g})"
         )
     return "\n".join(lines) + "\n"
 
@@ -119,24 +121,12 @@ class TestAgainstReadme(unittest.TestCase):
         self.mismatches = recompute.compare_with_readme(self.results, self.claims)
 
     def test_topic_totals_match_readme(self):
-        # The recomputed totals are the sheets' own totals.
+        # The recomputed totals are the sheets' own totals, and the README states the same.
         for topic, (wikipedia, grokipedia) in SHEET_TOTALS.items():
             self.assertEqual(self.results["topic_total"][topic], {"wikipedia": wikipedia, "grokipedia": grokipedia})
-        # The README states them as given in the plan (Bitcoin 34 v 30, Entrepreneurship 30 v 19).
-        self.assertEqual(self.claims["topic_total"]["Bitcoin"], {"grokipedia": 34, "wikipedia": 30})
-        self.assertEqual(self.claims["topic_total"]["Entrepreneurship"], {"grokipedia": 30, "wikipedia": 19})
+            self.assertEqual(self.claims["topic_total"][topic], {"wikipedia": wikipedia, "grokipedia": grokipedia})
         self.assertEqual(len(self.claims["topic_total"]), 7)
-        # Where README and sheets agree there is no mismatch; where they do not, the cell is
-        # reported and is listed in LIMITATIONS.md.
-        topic_cells = {c for c in cells(self.mismatches) if c.startswith("topic_total/")}
-        for topic, totals in self.results["topic_total"].items():
-            for platform, total in totals.items():
-                agrees = self.claims["topic_total"][topic][platform] == total
-                self.assertEqual(f"topic_total/{topic}/{platform}" not in topic_cells, agrees, (topic, platform))
-        self.assertLessEqual(topic_cells, listed_in_limitations())
-        # With a README that agrees with the sheets, every topic total matches.
-        clean = recompute.compare_with_readme(self.results, recompute.parse_readme_claims(consistent_readme()))
-        self.assertEqual(clean, [])
+        self.assertEqual({c for c in cells(self.mismatches) if c.startswith("topic_total/")}, set())
 
     def test_overall_means_match_readme(self):
         self.assertAlmostEqual(self.results["overall_mean"]["grokipedia"], 33.0, places=6)
@@ -150,19 +140,16 @@ class TestAgainstReadme(unittest.TestCase):
     def test_dimension_means_match_readme(self):
         means = self.results["dimension_mean"]
         self.assertEqual((means["Accuracy"]["grokipedia"], means["Accuracy"]["wikipedia"]), (5.0, 5.0))
-        self.assertEqual(means["Timeliness"]["grokipedia"], 5.0)
-        self.assertEqual(round(means["Timeliness"]["wikipedia"], 1), 3.4)
-        self.assertEqual(self.claims["dimension_mean"]["Accuracy"], {"grokipedia": 5.0, "wikipedia": 5.0})
-        self.assertEqual(self.claims["dimension_mean"]["Timeliness"], {"grokipedia": 5.0, "wikipedia": 3.4})
         self.assertEqual(set(self.claims["dimension_mean"]), set(SCORES["dimensions"]))
-        dimension_cells = {c for c in cells(self.mismatches) if c.startswith("dimension_mean/")}
+        # Every mean the README states is the sheets' mean to one decimal place.
         for dimension in SCORES["dimensions"]:
             for platform in SCORES["platforms"]:
-                agrees = abs(means[dimension][platform] - self.claims["dimension_mean"][dimension][platform]) <= 0.05 + 1e-9
-                self.assertEqual(f"dimension_mean/{dimension}/{platform}" not in dimension_cells, agrees, (dimension, platform))
-        self.assertNotIn("dimension_mean/Accuracy/wikipedia", dimension_cells)
-        self.assertNotIn("dimension_mean/Timeliness/wikipedia", dimension_cells)
-        self.assertLessEqual(dimension_cells, listed_in_limitations())
+                self.assertEqual(
+                    self.claims["dimension_mean"][dimension][platform],
+                    float(f"{means[dimension][platform]:.1f}"),
+                    (dimension, platform),
+                )
+        self.assertEqual({c for c in cells(self.mismatches) if c.startswith("dimension_mean/")}, set())
 
     def test_every_current_mismatch_is_listed_in_limitations_and_none_is_stale(self):
         self.assertEqual(cells(self.mismatches), listed_in_limitations())
@@ -172,6 +159,40 @@ class TestAgainstReadme(unittest.TestCase):
         mismatches = recompute.compare_with_readme(self.results, claims)
         self.assertIn("overall_mean/grokipedia", cells(mismatches))
         self.assertIn("topic_total/Bitcoin/wikipedia", cells(mismatches))
+
+
+class TestAgainstOtherSources(unittest.TestCase):
+    def setUp(self):
+        self.results = recompute.compute(SCORES)
+
+    def test_other_sources_agree_with_sheets(self):
+        self.assertEqual(recompute.compare_with_sources(self.results, REPO), [])
+
+    def test_every_source_is_read(self):
+        # Each listed source yields claims; a pattern that stops matching is itself a mismatch.
+        for source in recompute.SOURCES:
+            text = (REPO / source["file"]).read_text(encoding="utf-8")
+            self.assertGreaterEqual(len(recompute.parse_source_claims(source, text)), source["claims"], source["file"])
+        empty = recompute.compare_source(self.results, recompute.SOURCES[0], "nothing here\n")
+        self.assertEqual(cells(empty), {recompute.SOURCES[0]["file"] + ":claims"})
+
+    def test_wrong_value_in_a_source_is_reported(self):
+        by_file = {source["file"]: source for source in recompute.SOURCES}
+        cases = [
+            ("report/report.tex", "Depth & 3.7/5 & 4.9/5 & +1.1", "Depth & 3.6/5 & 4.9/5 & +1.3",
+             {"report/report.tex:dimension_mean/Depth/wikipedia", "report/report.tex:dimension_gap/Depth"}),
+            ("report/report.tex", "Bitcoin & 27/35", "Bitcoin & 30/35", {"report/report.tex:topic_total/Bitcoin/wikipedia"}),
+            ("index.html", "const grokipediaScores = [5.0, 5.0, 5.0, 4.9, 4.4, 4.6, 4.1];",
+             "const grokipediaScores = [5.0, 5.0, 5.0, 4.9, 4.4, 4.6, 4.6];", {"index.html:dimension_mean/Readability/grokipedia"}),
+            ("v2_analysis/quality_matrix.md", "| **Epistemic Framing** | 3.6/5 | 4.6/5 | Grokipedia | +1.0 |",
+             "| **Epistemic Framing** | 3.4/5 | 4.6/5 | Grokipedia | +1.2 |",
+             {"v2_analysis/quality_matrix.md:dimension_mean/Epistemic Framing/wikipedia",
+              "v2_analysis/quality_matrix.md:dimension_gap/Epistemic Framing"}),
+        ]
+        for file, good, bad, expected in cases:
+            text = (REPO / file).read_text(encoding="utf-8")
+            self.assertIn(good, text, file)
+            self.assertEqual(cells(recompute.compare_source(self.results, by_file[file], text.replace(good, bad))), expected)
 
 
 class TestBootstrap(unittest.TestCase):
@@ -208,7 +229,10 @@ class TestMismatchReporting(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
         (self.tmp / "data").mkdir()
-        shutil.copytree(REPO / "v2_analysis", self.tmp / "v2_analysis", ignore=shutil.ignore_patterns("*.json", "V2_*", "BLOG*"))
+        shutil.copytree(REPO / "v2_analysis", self.tmp / "v2_analysis", ignore=shutil.ignore_patterns("*.json", "BLOG*"))
+        for source in recompute.SOURCES:
+            (self.tmp / source["file"]).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / source["file"], self.tmp / source["file"])
         shutil.copy(REPO / "data" / "scores.json", self.tmp / "data" / "scores.json")
         (self.tmp / "README.md").write_text(consistent_readme(), encoding="utf-8")
 
@@ -239,13 +263,21 @@ class TestMismatchReporting(unittest.TestCase):
         code, out = self.run_in_copy()
         self.assertNotEqual(code, 0)
         self.assertIn("sheet/Robotics/wikipedia/Depth", out)
+        sheet.write_text(sheet.read_text(encoding="utf-8").replace("| Depth | 2/5 | 5/5 |", "| Depth | 3/5 | 5/5 |"), encoding="utf-8")
 
-    def test_real_repo_run_reports_its_mismatches(self):
+        # Synthetic disagreement 3: another text source states an old value.
+        page = self.tmp / "index.html"
+        page.write_text(page.read_text(encoding="utf-8").replace("<td>3.7/5 (166 avg)</td>", "<td>3.6/5 (166 avg)</td>"), encoding="utf-8")
+        code, out = self.run_in_copy()
+        self.assertNotEqual(code, 0)
+        self.assertIn("index.html:dimension_mean/Citations/wikipedia", out)
+        self.assertIn("index.html says 3.6", out)
+
+    def test_real_repo_run_agrees_everywhere(self):
         code, out = run_main()
-        expected = listed_in_limitations()
-        self.assertEqual(code, 1 if expected else 0)
-        for cell in expected:
-            self.assertIn(cell, out)
+        self.assertEqual(code, 0, out)
+        self.assertIn("No mismatches", out)
+        self.assertEqual(listed_in_limitations(), set())
 
 
 if __name__ == "__main__":

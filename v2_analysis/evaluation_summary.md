@@ -28,9 +28,9 @@
 **Key Insight:** AI-generated content (Grokipedia) matches community-edited content (Wikipedia) for factual accuracy on technical topics. No advantage to either platform.
 
 ### 2. Depth (Technical Detail & Comprehensiveness)
-- **Wikipedia:** 3.6/5 average - Good coverage but sometimes surface-level
+- **Wikipedia:** 3.7/5 average - Good coverage but sometimes surface-level
 - **Grokipedia:** 4.9/5 average - Consistently deeper analysis
-- **Winner:** Grokipedia (+1.3 points)
+- **Winner:** Grokipedia (+1.1 points)
 
 **Key Insight:** Grokipedia provides more comprehensive coverage with average 59% more references (265 vs 166). Particularly strong on Robotics (+148% refs), Entrepreneurship (+163% refs).
 
@@ -42,16 +42,16 @@
 **Key Insight:** Grokipedia's AI-generation enables rapid updates. Most dramatic gaps: Blockchain (2022 vs 2025 data), Robotics (2016 vs 2022 data). Wikipedia struggles with fast-moving tech topics.
 
 ### 4. Epistemic Framing (Uncertainty & Perspective Balance)
-- **Wikipedia:** 3.4/5 average - Sometimes oversimplified or dismissive
+- **Wikipedia:** 3.6/5 average - Sometimes oversimplified or dismissive
 - **Grokipedia:** 4.6/5 average - More nuanced uncertainty handling
-- **Winner:** Grokipedia (+1.2 points)
+- **Winner:** Grokipedia (+1.0 points)
 
 **Key Insight:** Grokipedia employs "critically optimistic" framing—acknowledging innovation while explicitly addressing limitations. Wikipedia sometimes presents overly skeptical (crypto) or optimistic (robotics) framings without balance.
 
 ### 5. Citations (Reference Quality & Breadth)
-- **Wikipedia:** 3.6/5 average - Adequate but variable citation density
+- **Wikipedia:** 3.7/5 average - Adequate but variable citation density
 - **Grokipedia:** 5.0/5 average - Consistently high reference counts
-- **Winner:** Grokipedia (+1.4 points)
+- **Winner:** Grokipedia (+1.3 points)
 
 **Citation Count Comparison:**
 - Bitcoin: 166 (Wiki) vs 266 (Grok) = +60%

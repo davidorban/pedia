@@ -79,11 +79,11 @@ Each topic has dedicated evaluation file with:
    - Critical advantage on fast-moving tech topics
    - Blockchain: 2022 (Wiki) vs 2025 (Grok) = 3-year lag
 
-2. **Citations:** Grokipedia 5.0/5 vs Wikipedia 3.6/5 (+1.4 gap)
+2. **Citations:** Grokipedia 5.0/5 vs Wikipedia 3.7/5 (+1.3 gap)
    - 59% more references on average (265 vs 166)
    - Largest gaps: Entrepreneurship +163%, Robotics +148%
 
-3. **Depth:** Grokipedia 4.9/5 vs Wikipedia 3.6/5 (+1.3 gap)
+3. **Depth:** Grokipedia 4.9/5 vs Wikipedia 3.7/5 (+1.1 gap)
    - Dedicated societal impact sections
    - Systems-thinking vs descriptive approach
 
