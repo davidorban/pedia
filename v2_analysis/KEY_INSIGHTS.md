@@ -40,7 +40,7 @@
 
 **User Impact:** For cutting-edge tech research, Wikipedia increasingly unreliable. For historical context, Wikipedia remains authoritative.
 
-### Dimension 2: Citation Breadth (+1.4 point advantage, +59% more references)
+### Dimension 2: Citation Breadth (+1.3 point advantage, +59% more references)
 
 **The Citation Gap:**
 - **Average:** 166 (Wikipedia) vs 265 (Grokipedia) = +99 references per topic
@@ -57,7 +57,7 @@
 
 **User Impact:** Grokipedia provides dramatically more entry points for further research. For academics, this is substantial value.
 
-### Dimension 3: Analytical Depth (+1.3 point advantage)
+### Dimension 3: Analytical Depth (+1.1 point advantage)
 
 **Structural Differences:**
 

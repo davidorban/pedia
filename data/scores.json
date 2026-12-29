@@ -1,0 +1,192 @@
+{
+  "description": "Dimension scores transcribed from the Dimension Scores table of each v2_analysis/eval_*.md sheet. Nothing here is re-scored or corrected.",
+  "transcribed_from": "v2_analysis/eval_*.md",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "step": 0.5
+  },
+  "platforms": [
+    "wikipedia",
+    "grokipedia"
+  ],
+  "dimensions": [
+    "Accuracy",
+    "Depth",
+    "Timeliness",
+    "Epistemic Framing",
+    "Citations",
+    "Readability",
+    "Balanced Perspective"
+  ],
+  "topics": [
+    {
+      "topic": "Bitcoin",
+      "sheet": "v2_analysis/eval_bitcoin.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 3,
+          "Epistemic Framing": 4,
+          "Citations": 4,
+          "Readability": 4,
+          "Balanced Perspective": 3
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 5,
+          "Epistemic Framing": 4,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 4
+        }
+      }
+    },
+    {
+      "topic": "Cryptocurrency",
+      "sheet": "v2_analysis/eval_cryptocurrency.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 4,
+          "Epistemic Framing": 3,
+          "Citations": 4,
+          "Readability": 4,
+          "Balanced Perspective": 3
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 5,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 5
+        }
+      }
+    },
+    {
+      "topic": "SpaceX",
+      "sheet": "v2_analysis/eval_spacex.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 5,
+          "Epistemic Framing": 4,
+          "Citations": 4,
+          "Readability": 4,
+          "Balanced Perspective": 4
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 4,
+          "Citations": 5,
+          "Readability": 5,
+          "Balanced Perspective": 3
+        }
+      }
+    },
+    {
+      "topic": "Robotics",
+      "sheet": "v2_analysis/eval_robotics.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 3,
+          "Timeliness": 3,
+          "Epistemic Framing": 4,
+          "Citations": 3,
+          "Readability": 4,
+          "Balanced Perspective": 3
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 5,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 5
+        }
+      }
+    },
+    {
+      "topic": "Blockchain",
+      "sheet": "v2_analysis/eval_blockchain.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 2,
+          "Epistemic Framing": 4,
+          "Citations": 4,
+          "Readability": 4,
+          "Balanced Perspective": 4
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 5,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 5
+        }
+      }
+    },
+    {
+      "topic": "Entrepreneurship",
+      "sheet": "v2_analysis/eval_entrepreneurship.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 3,
+          "Timeliness": 2,
+          "Epistemic Framing": 3,
+          "Citations": 3,
+          "Readability": 4,
+          "Balanced Perspective": 3
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 5,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 5
+        }
+      }
+    },
+    {
+      "topic": "Elon Musk",
+      "sheet": "v2_analysis/eval_elon_musk.md",
+      "scores": {
+        "wikipedia": {
+          "Accuracy": 5,
+          "Depth": 4,
+          "Timeliness": 5,
+          "Epistemic Framing": 3,
+          "Citations": 4,
+          "Readability": 4,
+          "Balanced Perspective": 3
+        },
+        "grokipedia": {
+          "Accuracy": 5,
+          "Depth": 5,
+          "Timeliness": 5,
+          "Epistemic Framing": 4,
+          "Citations": 5,
+          "Readability": 4,
+          "Balanced Perspective": 4
+        }
+      }
+    }
+  ]
+}

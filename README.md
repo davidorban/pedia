@@ -43,23 +43,23 @@ This research compares Wikipedia (human-curated) and Grokipedia (AI-generated) a
 |-----------|------------|-----------|-----------|
 | **Accuracy** | 5.0/5 | 5.0/5 | **TIE** 🤝 |
 | **Timeliness** | 5.0/5 | 3.4/5 | Grokipedia (+1.6) |
-| **Citations** | 5.0/5 | 3.6/5 | Grokipedia (+1.4) |
-| **Depth** | 4.9/5 | 3.6/5 | Grokipedia (+1.3) |
+| **Citations** | 5.0/5 | 3.7/5 | Grokipedia (+1.3) |
+| **Depth** | 4.9/5 | 3.7/5 | Grokipedia (+1.1) |
 | **Balanced Perspective** | 4.4/5 | 3.3/5 | Grokipedia (+1.1) |
-| **Epistemic Framing** | 4.7/5 | 3.8/5 | Grokipedia (+0.9) |
-| **Readability** | 4.6/5 | 4.0/5 | Grokipedia (+0.6) |
+| **Epistemic Framing** | 4.6/5 | 3.6/5 | Grokipedia (+1.0) |
+| **Readability** | 4.1/5 | 4.0/5 | Grokipedia (+0.1) |
 
 ## 📈 Topics Analyzed
 
 All topics selected from areas of deep expertise:
 
-1. **Bitcoin** - Grokipedia 34/35 vs Wikipedia 30/35 (+4)
-2. **Cryptocurrency** - Grokipedia 35/35 vs Wikipedia 28/35 (+7)
-3. **SpaceX** - Grokipedia 33/35 vs Wikipedia 31/35 (+2)
-4. **Robotics** - Grokipedia 35/35 vs Wikipedia 26/35 (+9)
+1. **Bitcoin** - Grokipedia 31/35 vs Wikipedia 27/35 (+4)
+2. **Cryptocurrency** - Grokipedia 34/35 vs Wikipedia 27/35 (+7)
+3. **SpaceX** - Grokipedia 32/35 vs Wikipedia 30/35 (+2)
+4. **Robotics** - Grokipedia 34/35 vs Wikipedia 25/35 (+9)
 5. **Blockchain** - Grokipedia 34/35 vs Wikipedia 27/35 (+7)
-6. **Entrepreneurship** - Grokipedia 30/35 vs Wikipedia 19/35 (+11)
-7. **Elon Musk** - Grokipedia 30/35 vs Wikipedia 26/35 (+4)
+6. **Entrepreneurship** - Grokipedia 34/35 vs Wikipedia 23/35 (+11)
+7. **Elon Musk** - Grokipedia 32/35 vs Wikipedia 28/35 (+4)
 
 ## 🗂️ Repository Structure
 

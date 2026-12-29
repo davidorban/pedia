@@ -131,7 +131,7 @@ Both platforms maintain **perfect factual accuracy** across all 7 topics. This v
 
 ---
 
-### 3. Citations (Grokipedia +1.4)
+### 3. Citations (Grokipedia +1.3)
 
 **BREADTH ADVANTAGE**
 
@@ -162,12 +162,12 @@ Both platforms maintain **perfect factual accuracy** across all 7 topics. This v
 
 ---
 
-### 4. Depth (Grokipedia +1.3)
+### 4. Depth (Grokipedia +1.1)
 
 **ANALYTICAL SUPERIORITY**
 
 - **Grokipedia:** 4.9/5 average - Consistently deeper analysis
-- **Wikipedia:** 3.6/5 average - Good coverage but sometimes surface-level
+- **Wikipedia:** 3.7/5 average - Good coverage but sometimes surface-level
 
 **What Grokipedia Provides:**
 1. **Systematic societal impact analysis** - Dedicated sections on economic/systemic implications
@@ -234,12 +234,12 @@ Both platforms maintain **perfect factual accuracy** across all 7 topics. This v
 
 ---
 
-### 6. Epistemic Framing (Grokipedia +0.9)
+### 6. Epistemic Framing (Grokipedia +1.0)
 
 **SUPERIOR UNCERTAINTY HANDLING**
 
 - **Grokipedia:** 4.6/5 average - Explicit limitations, multi-perspective synthesis
-- **Wikipedia:** 3.4/5 average - Sometimes oversimplified or dismissive
+- **Wikipedia:** 3.6/5 average - Sometimes oversimplified or dismissive
 
 **What "Good" Epistemic Framing Looks Like:**
 1. **Explicit uncertainty acknowledgment** - "May," "empirical evidence suggests," "ongoing debate"
@@ -609,8 +609,8 @@ Grokipedia's "critically optimistic" consistency vs Wikipedia's variable tone ra
 - Equal accuracy to Wikipedia (5.0/5 both)
 - Superior timeliness (5.0 vs 3.4 average)
 - More comprehensive citations (265 vs 166 refs)
-- Deeper analytical coverage (4.9 vs 3.6 depth)
-- More consistent epistemic framing (4.6 vs 3.4)
+- Deeper analytical coverage (4.9 vs 3.7 depth)
+- More consistent epistemic framing (4.6 vs 3.6)
 - Better systematic organization (4.1 vs 4.0 readability)
 - More balanced perspective (4.4 vs 3.3 balance)
 
