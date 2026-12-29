@@ -52,7 +52,7 @@ Grokipedia has the higher total on 7 of 7 topics.
 
 ## Correction
 
-2026-12-29: 17 cells in `README.md` (12 topic totals, 5 dimension means) and the dimension means and gaps repeated from it in 12 other text sources were corrected to the score sheets; every topic winner, every topic margin and the overall means (33.0, 26.7, +6.3) are unchanged, `tools/recompute.py` now checks all 13 files and exits with status 0, and the PDFs under `report/` were not rebuilt and still carry the old dimension values.
+2026-12-29: 17 cells in `README.md` (12 topic totals, 5 dimension means) and the dimension means and gaps repeated from it in 12 other text sources were corrected to the score sheets; every topic winner, every topic margin and the overall means (33.0, 26.7, +6.3) are unchanged, `tools/recompute.py` now checks all 13 files and exits with status 0, and `report/pedia-article.pdf` with its two changed figures (`report/images/dimension-comparison.pdf`, `report/images/key-findings.pdf`) was rebuilt from the corrected sources on the same day (13 pages; the first build had 14).
 
 ## Reproducing
 
