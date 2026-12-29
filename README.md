@@ -15,6 +15,10 @@
 
 **[📊 Interactive Data Visualizations →](https://davidorban.github.io/pedia/visualizations.html)**
 
+## Erratum (29 December 2026)
+
+Four dimension means in the first version did not match the score sheets and are corrected here, in the report PDF and on the site: Citations 3.7 against 5.0 (+1.3), Depth 3.7 against 4.9 (+1.1), Epistemic Framing 3.6 against 4.6 (+1.0), Readability 4.0 against 4.1 (+0.1). Every topic winner, every topic margin and the overall means (33.0 against 26.7) are unchanged. The full record is in [LIMITATIONS.md](LIMITATIONS.md).
+
 ## 📊 Executive Summary
 
 This research compares Wikipedia (human-curated) and Grokipedia (AI-generated) across topics where **both platforms have coverage**, focusing on content quality.
